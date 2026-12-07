@@ -1,0 +1,32 @@
+name: Feed the black hole
+on:
+  schedule:
+    - cron: "41 1 * * *" # daily, 07:11 IST
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: singularity
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Redraw from the contribution graph
+        run: python3 tools/blackhole.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+      - name: Publish to the output branch
+        run: |
+          cp assets/black-hole.svg "$RUNNER_TEMP/black-hole.svg"
+          git checkout --force --orphan output
+          git rm -rfq .
+          cp "$RUNNER_TEMP/black-hole.svg" black-hole.svg
+          git config user.name "Debanjan Roy"
+          git config user.email "79079379+debanjannnn05@users.noreply.github.com"
+          git add black-hole.svg
+          git commit -qm "Redraw black hole"
+          git push --force origin output
