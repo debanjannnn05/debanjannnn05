@@ -28,5 +28,5 @@ Each panel is further out than the last. The ruler in the corner shows how far.
 <img src="./assets/silicon.svg" width="100%" alt="A silicon crystal is pulled from the melt, a wafer is exposed die by die, and one die flies into a package and powers on">
 <img src="./assets/neural.svg" width="100%" alt="A small trained neural network reads the name Debanjan Roy one letter at a time">
 <!-- Redrawn daily from the real contribution graph by .github/workflows/singularity.yml -->
-<img src="./assets/black-hole.svg" width="100%" alt="Contribution graph squares spiralling into a ray-traced black hole">
+<img src="https://raw.githubusercontent.com/debanjannnn05/debanjannnn05/output/black-hole.svg" width="100%" alt="Contribution graph squares spiralling into a ray-traced black hole">
 <img src="./assets/milky-way.svg" width="100%" alt="The Milky Way turning, with the Sun marked on its orbit">
