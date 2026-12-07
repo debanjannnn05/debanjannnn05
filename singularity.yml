@@ -1,0 +1,30 @@
+name: Feed the black hole
+on:
+  schedule:
+    - cron: "41 1 * * *" # daily, 07:11 IST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: [assets/black-hole.svg]
+permissions:
+  contents: write
+concurrency:
+  group: singularity
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Redraw from the contribution graph
+        run: python3 tools/blackhole.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+      - name: Commit if changed
+        run: |
+          git diff --quiet -- assets/black-hole.svg && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/black-hole.svg
+          git commit -m "Feed the black hole"
+          git push

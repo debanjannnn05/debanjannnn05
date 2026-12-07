@@ -1,45 +1,32 @@
-<p align="center">
-  <img src="assets/banner.svg" width="100%" alt="Debanjan Roy — The Silicon Observatory: a glowing DR chip in a cosmic field" />
-</p>
+<div align="center">
+  <img src="./assets/banner.svg" width="100%" alt="Debanjan Roy. Hardware, from the silicon lattice to the edge of the galaxy.">
+</div>
 
-<p align="center">
-  <b>Silicon is the medium. Curiosity is the signal.</b><br />
-  Exploring hardware, quantum computing, and the systems that make intelligence possible.
-</p>
+<br>
 
-<p align="center">
-  <a href="#silicon-to-systems">Silicon</a> &nbsp; · &nbsp;
-  <a href="#beyond-the-classical">Quantum</a> &nbsp; · &nbsp;
-  <a href="#beyond-the-classical">Neural networks</a> &nbsp; · &nbsp;
-  <a href="#the-commit-singularity">Event horizon</a>
-</p>
+Hi, I'm **Debanjan**. I care about what computers are physically made of, and about the physics on both sides of that: the quantum rules underneath a transistor and the gravity that holds a galaxy together.
 
----
+I'm co-founder and CEO of **Eutopia Ventures**, and I worked on the idea and design of [**EUTOPIA**](https://eutopia-weather.vercel.app), a weather app that changes with the sky outside, with [@sayanm24](https://github.com/sayanm24).
 
-### Silicon to systems
+<img src="./assets/pinout.svg" width="100%" alt="Pinout of the DR chip: semiconductors, chip making, transistors and logic, neural networks, quantum computing, quantum tunnelling, black holes, the Milky Way">
 
-Hi, I'm **Debanjan Roy**. I'm drawn to the hardware side of computing: how physical materials become circuits, how circuits become processors, and how those processors turn ideas into working systems.
+<!-- Add links here when ready, for example:
+<div align="center">
+  <a href="https://www.linkedin.com/in/USERNAME"><img src="https://img.shields.io/badge/LinkedIn-07080f?style=for-the-badge" alt="LinkedIn"></a>
+  <a href="mailto:EMAIL"><img src="https://img.shields.io/badge/Email-ffb43a?style=for-the-badge" alt="Email"></a>
+</div>
+-->
 
-<img src="assets/silicon.svg" width="100%" alt="Animated silicon journey: a wafer, patterned circuitry, and a glowing packaged DR chip" />
+<br>
 
-### Beyond the classical
+### Thirty powers of ten
 
-| Field of curiosity | What draws me in |
-| :--- | :--- |
-| **Semiconductors & chip design** | Silicon lattices, transistors, logic, and the path from wafer to packaged chip. |
-| **Quantum computing** | Qubits, superposition, entanglement, and new ways to think about computation. |
-| **Quantum tunneling** | When a barrier becomes a probability instead of an absolute boundary. |
-| **Neural networks** | Connected layers, learned representations, and the hardware behind intelligent systems. |
-| **The Milky Way & black holes** | Galactic structure, gravity, and the questions hiding beyond the event horizon. |
+Each panel is further out than the last. The ruler in the corner shows how far.
 
-<img src="assets/quantum-neural.svg" width="100%" alt="Conceptual animation of quantum tunneling beside signals moving through a neural network" />
-
-### The commit singularity
-
-A little gravity for the contribution graph. Each signal finds its way to the event horizon.
-
-<img src="assets/black-hole.svg" width="100%" alt="Contribution squares spiral from a calendar into an amber black hole; the image labels whether the data is illustrative or live" />
-
-<p align="center">
-  <sub>From the smallest transistor to the scale of the Milky Way — stay curious.</sub>
-</p>
+<img src="./assets/tunnelling.svg" width="100%" alt="Simulated wave packet hitting a barrier taller than its energy; about a fifth of it tunnels through">
+<img src="./assets/qubits.svg" width="100%" alt="A three-qubit circuit entangles its qubits; only 000 and 111 are ever measured">
+<img src="./assets/silicon.svg" width="100%" alt="A silicon crystal is pulled from the melt, a wafer is exposed die by die, and one die flies into a package and powers on">
+<img src="./assets/neural.svg" width="100%" alt="A small trained neural network reads the name Debanjan Roy one letter at a time">
+<!-- Redrawn daily from the real contribution graph by .github/workflows/singularity.yml -->
+<img src="./assets/black-hole.svg" width="100%" alt="Contribution graph squares spiralling into a ray-traced black hole">
+<img src="./assets/milky-way.svg" width="100%" alt="The Milky Way turning, with the Sun marked on its orbit">
