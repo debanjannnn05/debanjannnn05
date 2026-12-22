@@ -4,11 +4,34 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 A = ROOT / "assets"
 INK, INK2, LINE = "#07080f", "#0e101c", "#262a42"
-TXT, DIM = "#f3efe6", "#9a9db8"
+TXT, DIM, SUB = "#f3efe6", "#a9acc6", "#b7bad2"
 AMBER, COPPER, VIOLET, ICE = "#ffb43a", "#e8794a", "#9b7bff", "#a9d8ff"
 
 def b64(p): return base64.b64encode(Path(p).read_bytes()).decode()
-def jpg(name): return "data:image/jpeg;base64," + b64(A / "raster" / name)
+_z = None
+def raster(name):
+    """A rendered layer: loose in assets/raster (what the daily workflow needs) or packed in tools/layers.zip (everything else)."""
+    global _z
+    if (A / "raster" / name).exists(): return (A / "raster" / name).read_bytes()
+    if _z is None: import zipfile; _z = zipfile.ZipFile(ROOT / "tools" / "layers.zip")
+    return _z.read(name)
+def jpg(name): return f"data:image/{'webp' if name.endswith('webp') else 'jpeg'};base64," + base64.b64encode(raster(name)).decode()
+def img(name, x, y, w, h, extra="", inner=""):
+    """Embedded photo layer, placed in panel units."""
+    return f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="none" href="{jpg(name)}" {extra}>{inner}</image>'
+def loop(attr, vals, dur, times=None, begin=0, spline=False, typ=None):
+    """SMIL loop. begin is negative seconds into the cycle; typ makes it an animateTransform."""
+    v = ";".join(str(x) for x in vals); k = f' keyTimes="{";".join(f"{x:.4g}" for x in times)}"' if times else ""
+    s = f' calcMode="spline" keySplines="{";".join([".45 0 .55 1"] * (len(vals) - 1))}"' + ("" if times else f' keyTimes="{";".join(f"{i/(len(vals)-1):.4g}" for i in range(len(vals)))}"') if spline else ""
+    b = f' begin="{begin:.2f}s"' if begin else ""; tag = f'animateTransform attributeName="transform" type="{typ}"' if typ else f'animate attributeName="{attr}"'
+    return f'<{tag} values="{v}"{k}{s} dur="{dur}s"{b} repeatCount="indefinite"/>'
+def pulse(d, col, dur, begin=0, w=1.0, ln=9, hot="#fff6e4", window=1.0):
+    """A packet of light running under the solder mask, brightest at its head and trailing off. window<1 pauses between runs."""
+    o = []; kt = f' keyTimes="0;{window:.3g};1"' if window < 1 else ""; z = ln * 2.4
+    for l, sw, op, c in ((z, 2.0, .16, col), (z * .62, 2.3, .30, col), (z * .45, 9, .10, col), (z * .34, 5, .20, col), (z * .30, 2.4, .55, col), (z * .12, 2.2, .9, hot)):          # heads aligned, tails staggered
+        e = f"{l - 100 - z:.1f}"; vals = f"{l:.1f};{e}" + (f";{e}" if window < 1 else "")
+        o.append(f'<path d="{d}" pathLength="100" fill="none" stroke="{c}" stroke-opacity="{op}" stroke-width="{sw*w:.1f}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="{l:.1f} 400" stroke-dashoffset="{l+3:.1f}"><animate attributeName="stroke-dashoffset" values="{vals}"{kt} dur="{dur}s" begin="{begin:.2f}s" repeatCount="indefinite"/></path>')
+    return "".join(o)
 def fonts():
     f = lambda fam, w, n: f"@font-face{{font-family:{fam};font-weight:{w};src:url(data:font/woff2;base64,{b64(A/'fonts'/n)}) format('woff2')}}"
     return ("<style>" + f("CP", 700, "chakra-petch-700.woff2") + f("CP", 500, "chakra-petch-500.woff2") + f("JM", 500, "jetbrains-mono-500.woff2")
@@ -38,7 +61,7 @@ def svg(w, h, body, label, title=None, sub=None, exp=None, defs="", bg=True):
     if bg: o.append(f'<rect width="{w}" height="{h}" fill="{INK}"/>')
     o.append(body)
     if title: o.append(t(44, 66, title, 38, TXT, "d"))
-    if sub: o.append(t(44, 98, sub, 20, DIM))
+    if sub: o.append(t(44, 98, sub, 20, SUB))
     if exp is not None: o.append(ruler(exp))
     o.append(f'</g><path d="{P}" fill="none" stroke="{LINE}" stroke-width="2"/></svg>')
     return "".join(o)
